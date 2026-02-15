@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Next.js Template",
-  description: "A minimal Next.js starter template",
+  title: "SkyPDF Pro - All-in-One PDF Tools",
+  description: "Compress, Convert, and Manage PDFs in Seconds. Free online PDF tools with no login required.",
 };
 
 export default function RootLayout({
