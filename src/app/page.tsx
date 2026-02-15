@@ -203,23 +203,42 @@ export default function SkyPDFPro() {
           <span>100% Free — No Signup Required</span>
         </div>
 
-        {/* Donation Box */}
-        <div className="donation-box fade-in" style={{ animationDelay: "0.1s" }}>
-          <div className="donation-content">
-            <div className="donation-icon">💙</div>
-            <div className="donation-text">
-              <h3>Support This Free Tool</h3>
-              <p>Your support keeps this tool free for everyone.</p>
-            </div>
+        {/* Donation Box - Enhanced */}
+        <div className="donation-box-enhanced fade-in" style={{ animationDelay: "0.1s" }}>
+          <div className="donation-header">
+            <span className="donation-heart">💖</span>
+            <h3>Support This Free Tool</h3>
           </div>
-          <div className="donation-details">
-            <p className="upi-id">UPI ID: <strong>itsarpita@fam</strong></p>
-            <button className="donate-btn" onClick={handleDonate}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-              </svg>
-              Donate Now
+          <p className="donation-subtitle">Your support keeps this tool free for everyone! 🙏</p>
+          
+          <div className="upi-payment-section">
+            <div className="upi-display">
+              <span className="upi-label">Pay via UPI</span>
+              <div className="upi-id-box">
+                <span className="upi-id-text">itsarpita@fam</span>
+                <button 
+                  className="copy-upi-btn"
+                  onClick={() => {
+                    navigator.clipboard.writeText("itsarpita@fam");
+                    alert("UPI ID copied!");
+                  }}
+                  title="Copy UPI ID"
+                >
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            
+            <button className="donate-btn-large" onClick={handleDonate}>
+              <span className="donate-icon">💰</span>
+              <span className="donate-text">Donate Now</span>
+              <span className="donate-arrow">→</span>
             </button>
+            
+            <p className="donate-note">Click to open your UPI app</p>
           </div>
         </div>
 
