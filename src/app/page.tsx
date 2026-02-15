@@ -1,11 +1,18 @@
 "use client";
 
-import { useState, useRef, useCallback } from "react";
+import { useState, useRef, useCallback, useEffect, useMemo } from "react";
 import { PDFDocument, degrees } from "pdf-lib";
-import * as pdfjsLib from "pdfjs-dist";
 
-// Configure PDF.js worker
-pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.js`;
+// We'll dynamically import pdfjs only when needed
+let pdfjsLib: any = null;
+
+// Initialize pdfjs on client side
+const initPdfJs = async () => {
+  if (typeof window === "undefined" || pdfjsLib) return;
+  const pdfjs = await import("pdfjs-dist");
+  pdfjs.GlobalWorkerOptions.workerSrc = `https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js`;
+  pdfjsLib = pdfjs;
+};
 
 type AppState = "tools" | "upload" | "processing" | "success";
 
@@ -287,6 +294,9 @@ export default function SkyPDFPro() {
   }
 
   async function convertPDFtoJPG(pdfData: ArrayBuffer): Promise<Uint8Array> {
+    // Initialize pdfjs first
+    await initPdfJs();
+    
     // Load PDF
     const pdf = await pdfjsLib.getDocument({ data: pdfData }).promise;
     const page = await pdf.getPage(1);
@@ -343,6 +353,9 @@ export default function SkyPDFPro() {
   }
 
   async function extractTextFromPDF(pdfData: ArrayBuffer): Promise<Uint8Array> {
+    // Initialize pdfjs first
+    await initPdfJs();
+    
     const pdf = await pdfjsLib.getDocument({ data: pdfData }).promise;
     let fullText = "";
     
