@@ -161,6 +161,11 @@ export default function SkyPDFPro() {
     }
   };
 
+  const handleDonate = () => {
+    // Open UPI payment link
+    window.location.href = "upi://pay?pa=itsarpita@fam";
+  };
+
   const getAcceptedFormats = () => {
     if (!selectedTool) return ".pdf,.jpg,.jpeg,.png,.docx";
     switch (selectedTool.id) {
@@ -191,6 +196,32 @@ export default function SkyPDFPro() {
           </h1>
           <p className="tagline">All-in-One PDF Tools</p>
         </header>
+
+        {/* Top Badge */}
+        <div className="top-badge fade-in">
+          <span className="badge-icon">✨</span>
+          <span>100% Free — No Signup Required</span>
+        </div>
+
+        {/* Donation Box */}
+        <div className="donation-box fade-in" style={{ animationDelay: "0.1s" }}>
+          <div className="donation-content">
+            <div className="donation-icon">💙</div>
+            <div className="donation-text">
+              <h3>Support This Free Tool</h3>
+              <p>Your support keeps this tool free for everyone.</p>
+            </div>
+          </div>
+          <div className="donation-details">
+            <p className="upi-id">UPI ID: <strong>itsarpita@fam</strong></p>
+            <button className="donate-btn" onClick={handleDonate}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+              </svg>
+              Donate Now
+            </button>
+          </div>
+        </div>
 
         {/* Main Content */}
         <main className="main-content">
